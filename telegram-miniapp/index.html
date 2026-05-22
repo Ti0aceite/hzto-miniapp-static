@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HZTO Panel</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js?62"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HZTO</p>
+          <h1>Panel operativo</h1>
+        </div>
+        <span class="status" id="runtimeStatus">Telegram</span>
+      </header>
+
+      <nav class="tabs" aria-label="Panel sections">
+        <button class="tab active" type="button" data-tab="agenda">Agenda</button>
+        <button class="tab" type="button" data-tab="email">Email</button>
+        <button class="tab" type="button" data-tab="quick">Quick actions</button>
+      </nav>
+
+      <section class="panel active" id="agenda">
+        <form data-action="followups.add">
+          <label>Titulo<input name="title" maxlength="120" required></label>
+          <label>Proxima accion<textarea name="next_action" maxlength="240" required></textarea></label>
+          <label>Vence<input name="due_at" type="datetime-local" required></label>
+          <label>Prioridad
+            <select name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">Alta</option>
+              <option value="low">Baja</option>
+            </select>
+          </label>
+          <button type="submit">Crear recordatorio</button>
+        </form>
+
+        <form data-action="followups.pause" class="compact">
+          <label>followup_id<input name="followup_id" placeholder="followup:..." required></label>
+          <div class="button-row">
+            <button type="submit">Pausar</button>
+            <button type="submit" data-action-override="followups.complete">Completar</button>
+            <button type="submit" data-action-override="followups.delete">Borrar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="email">
+        <form data-action="followups.from_email">
+          <label>mail_ref<input name="mail_ref" placeholder="mail:personal:..." required></label>
+          <label>Titulo<input name="title" maxlength="120" required></label>
+          <label>Proxima accion<textarea name="next_action" maxlength="240" required></textarea></label>
+          <label>Vence<input name="due_at" type="datetime-local" required></label>
+          <button type="submit">Crear seguimiento</button>
+        </form>
+
+        <form data-action="email.prepare_reply" class="compact">
+          <label>mail_ref<input name="mail_ref" placeholder="mail:personal:..." required></label>
+          <label>Intencion del borrador<textarea name="reply_intent" maxlength="240"></textarea></label>
+          <button type="submit">Preparar borrador</button>
+        </form>
+      </section>
+
+      <section class="panel" id="quick">
+        <form data-action="email.request_summary">
+          <label>Cuenta
+            <select name="account_alias">
+              <option value="personal">Personal</option>
+              <option value="professional">Professional</option>
+            </select>
+          </label>
+          <label>Ultimas horas<input name="since_hours" type="number" min="1" max="24" value="4"></label>
+          <button type="submit">Pedir resumen</button>
+        </form>
+        <pre class="preview" id="payloadPreview" aria-live="polite"></pre>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
