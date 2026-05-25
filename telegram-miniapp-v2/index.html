@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="hzto-api-origin" content="">
+    <title>HZTO Command Center</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js?62"></script>
+  </head>
+  <body>
+    <main class="shell" data-app>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HZTO</p>
+          <h1>Command Center</h1>
+        </div>
+        <button class="icon-button" type="button" data-refresh aria-label="Actualizar">
+          <span aria-hidden="true">&#8635;</span>
+        </button>
+      </header>
+
+      <section class="status-strip" aria-live="polite">
+        <span data-connection>Iniciando</span>
+        <span data-expiry>--</span>
+      </section>
+
+      <section class="quick-action" data-action-card>
+        <div class="section-head">
+          <h2>Recordatorio UAT</h2>
+          <span data-action-state>Lista</span>
+        </div>
+        <form data-followup-form>
+          <label>
+            Vence
+            <input name="due_at" type="datetime-local" required>
+          </label>
+          <button class="primary-button" type="submit">Crear recordatorio</button>
+        </form>
+        <p class="action-feedback" data-action-feedback aria-live="polite"></p>
+      </section>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" type="button" data-section="activity">Actividad</button>
+        <button class="tab" type="button" data-section="jobs">Jobs</button>
+        <button class="tab" type="button" data-section="email">Email</button>
+        <button class="tab" type="button" data-section="repos">Repos</button>
+        <button class="tab" type="button" data-section="followups">Agenda</button>
+        <button class="tab" type="button" data-section="approvals">Aprobaciones</button>
+      </nav>
+
+      <section class="panel active" data-panel="activity"></section>
+      <section class="panel" data-panel="jobs"></section>
+      <section class="panel" data-panel="email"></section>
+      <section class="panel" data-panel="repos"></section>
+      <section class="panel" data-panel="followups"></section>
+      <section class="panel" data-panel="approvals"></section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
